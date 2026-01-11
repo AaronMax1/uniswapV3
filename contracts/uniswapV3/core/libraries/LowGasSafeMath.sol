@@ -1,46 +1,46 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-pragma solidity >=0.7.0 <0.8.0; // 编译器版本声明
+pragma solidity >=0.7.0 <0.8.0;
 
 /// @title Optimized overflow and underflow safe math operations
 /// @notice Contains methods for doing math operations that revert on overflow or underflow for minimal gas cost
-library LowGasSafeMath { // 开始块
+library LowGasSafeMath {
     /// @notice Returns x + y, reverts if sum overflows uint256
     /// @param x The augend
     /// @param y The addend
     /// @return z The sum of x and y
-    function add(uint256 x, uint256 y) internal pure returns (uint256 z) { // 开始块
-        require((z = x + y) >= x); // require 条件
-    } // 结束块
+    function add(uint256 x, uint256 y) internal pure returns (uint256 z) {
+        require((z = x + y) >= x);
+    }
 
     /// @notice Returns x - y, reverts if underflows
     /// @param x The minuend
     /// @param y The subtrahend
     /// @return z The difference of x and y
-    function sub(uint256 x, uint256 y) internal pure returns (uint256 z) { // 开始块
-        require((z = x - y) <= x); // require 条件
-    } // 结束块
+    function sub(uint256 x, uint256 y) internal pure returns (uint256 z) {
+        require((z = x - y) <= x);
+    }
 
     /// @notice Returns x * y, reverts if overflows
     /// @param x The multiplicand
     /// @param y The multiplier
     /// @return z The product of x and y
-    function mul(uint256 x, uint256 y) internal pure returns (uint256 z) { // 开始块
-        require(x == 0 || (z = x * y) / x == y); // require 条件
-    } // 结束块
+    function mul(uint256 x, uint256 y) internal pure returns (uint256 z) {
+        require(x == 0 || (z = x * y) / x == y);
+    }
 
     /// @notice Returns x + y, reverts if overflows or underflows
     /// @param x The augend
     /// @param y The addend
     /// @return z The sum of x and y
-    function add(int256 x, int256 y) internal pure returns (int256 z) { // 开始块
-        require((z = x + y) >= x == (y >= 0)); // require 条件
-    } // 结束块
+    function add(int256 x, int256 y) internal pure returns (int256 z) {
+        require((z = x + y) >= x == (y >= 0));
+    }
 
     /// @notice Returns x - y, reverts if overflows or underflows
     /// @param x The minuend
     /// @param y The subtrahend
     /// @return z The difference of x and y
-    function sub(int256 x, int256 y) internal pure returns (int256 z) { // 开始块
-        require((z = x - y) <= x == (y >= 0)); // require 条件
-    } // 结束块
-} // 结束块
+    function sub(int256 x, int256 y) internal pure returns (int256 z) {
+        require((z = x - y) <= x == (y >= 0));
+    }
+}

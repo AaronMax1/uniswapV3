@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-pragma solidity >=0.4.0; // 编译器版本声明
+pragma solidity >=0.4.0;
 
 /// @title FixedPoint96
 /// @notice A library for handling binary fixed point numbers, see https://en.wikipedia.org/wiki/Q_(number_format)
 /// @dev Used in SqrtPriceMath.sol
-library FixedPoint96 { // 开始块
-    uint8 internal constant RESOLUTION = 96; // 赋值或声明
-    uint256 internal constant Q96 = 0x1000000000000000000000000; // 赋值或声明
-} // 结束块
+library FixedPoint96 {
+    uint8 internal constant RESOLUTION = 96;
+    uint256 internal constant Q96 = 0x1000000000000000000000000;
+}
