@@ -17,27 +17,40 @@ const accounts =
 const config: HardhatUserConfig = {
   // 编译配置
   solidity: {
-    version: "0.8.28",
-    settings: {
-      optimizer: {
-        enabled: true,
-        runs: 200,
-      },
-      viaIR: true,
-      outputSelection: {
-        '*': {
-          '*': [
-            'abi',
-            'evm.bytecode',
-            'evm.deployedBytecode',
-            'evm.methodIdentifiers',
-            'metadata',
-            'storageLayout'  // 用于升级验证
-          ],
-          '': ['ast']  // 源代码 AST
+    compilers: [
+      {
+        version: "0.7.6",
+        settings: {
+          optimizer: {
+            enabled: true,
+            runs: 200,
+          },
         },
       },
-    },
+      {
+        version: "0.8.28",
+        settings: {
+          optimizer: {
+            enabled: true,
+            runs: 200,
+          },
+          viaIR: true,
+          outputSelection: {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata",
+                "storageLayout", // 用于升级验证
+              ],
+              "": ["ast"], // 源代码 AST
+            },
+          },
+        },
+      },
+    ],
   },
 
   zksolc: {
@@ -157,7 +170,7 @@ const config: HardhatUserConfig = {
     path: "./abis",
     runOnCompile: true,
     clear: true,
-    flat: true,
+    flat: false,
     pretty: false,
     except: ["lib"],
   },
